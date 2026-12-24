@@ -1,0 +1,152 @@
+/* Buttons. Every control borrows its hover from the logo: the sun rises, the tide fills, the ring closes, the wave runs. */
+@property --tide-y { syntax: '<length>'; inherits: true; initial-value: 70px; }
+@property --tide-x { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --sun-r { syntax: '<length>'; inherits: true; initial-value: 7px; }
+@property --sun-y { syntax: '<length>'; inherits: true; initial-value: 34px; }
+
+/* Rolling label: letters hand over to a second copy, one after the other like a wave passing under them */
+.roll { display: inline-flex; overflow: hidden; line-height: 1.5; white-space: pre; }
+.roll__c { position: relative; display: inline-block; transition: transform 0.55s var(--tide); transition-delay: calc(var(--i) * 13ms); }
+.roll__c::after { content: attr(data-c); position: absolute; left: 0; top: 100%; color: var(--roll-to, currentColor); }
+
+.btn {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 60px; padding: 0 2rem; border-radius: 999px; overflow: hidden;
+  font-weight: 500; font-size: 0.98rem; line-height: 1.5; letter-spacing: 0.01em; white-space: nowrap;
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0); transition: transform 0.6s var(--tide), box-shadow 0.6s var(--tide), color 0.4s;
+  -webkit-tap-highlight-color: transparent; user-select: none;
+}
+.btn:active { transition-duration: 0.12s; transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(0.97); }
+.btn[disabled], .btn[aria-disabled='true'] { opacity: 0.55; pointer-events: none; }
+.btn--small { min-height: 46px; padding-inline: 1.5rem; font-size: 0.9rem; }
+
+/* Sun button: a sun sits half set on its horizon. On hover it rises and turns the whole button to gold leaf. */
+.btn-sun { --bg: var(--navy); --fg: #fff; --sun-y: 34px; background: var(--bg); color: var(--fg); padding-left: 3.9rem; --roll-to: var(--navy); }
+.on-dark .btn-sun { --bg: #fff; --fg: var(--navy); }
+.btn-sun__leaf {
+  position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(circle 90px at var(--px, 40%) var(--py, 0%), rgba(255, 246, 219, 0.85), rgba(255, 236, 196, 0) 70%), linear-gradient(rgba(255, 205, 138, 0.42), rgba(255, 205, 138, 0.42)), url('/brand/leaf-tile.webp') center / 420px auto;
+  clip-path: circle(var(--sun-r) at 2.35rem var(--sun-y)); transition: --sun-r 0.75s var(--sun), --sun-y 0.5s var(--tide);
+}
+.btn-sun__sea { position: absolute; z-index: -1; left: 1.5rem; top: 50%; width: 1.7rem; height: 16px; margin-top: 3px; background: linear-gradient(var(--gold-lo), var(--gold-lo)) center top / 100% 1.5px no-repeat, linear-gradient(var(--gold-lo), var(--gold-lo)) center 5px / 55% 1.5px no-repeat, var(--bg); transition: transform 0.5s var(--tide), opacity 0.3s; }
+.btn-sun.btn--small { padding-left: 3.4rem; --sun-y: 27px; }
+.btn-sun.btn--small .btn-sun__leaf { clip-path: circle(var(--sun-r) at 2.05rem var(--sun-y)); }
+.btn-sun.btn--small .btn-sun__sea { left: 1.25rem; width: 1.6rem; margin-top: 3px; }
+@media (hover: hover) {
+  .btn-sun:hover { box-shadow: 0 14px 34px -14px rgba(154, 104, 44, 0.75); }
+  .btn-sun:hover .btn-sun__leaf { --sun-r: 420px; --sun-y: 16px; }
+  .btn-sun:hover .btn-sun__sea { transform: translateY(26px); opacity: 0; }
+  .btn-sun:hover .roll__c { transform: translateY(-100%); }
+}
+.btn-sun:focus-visible .btn-sun__leaf, .btn-sun:active .btn-sun__leaf, .btn-sun[aria-busy='true'] .btn-sun__leaf { --sun-r: 420px; --sun-y: 16px; }
+.btn-sun:focus-visible .btn-sun__sea, .btn-sun:active .btn-sun__sea, .btn-sun[aria-busy='true'] .btn-sun__sea { transform: translateY(26px); opacity: 0; }
+.btn-sun:focus-visible .roll__c, .btn-sun:active .roll__c, .btn-sun[aria-busy='true'] .roll__c { transform: translateY(-100%); }
+
+/* Tide button: water rises inside the outline and keeps moving. The label changes colour exactly at the waterline. */
+.btn-tide { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn-tide__label { display: block; }
+.btn-tide__sea, .btn-tide::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  -webkit-mask: var(--wave-edge) var(--tide-x) var(--tide-y) / 96px 12px repeat-x, linear-gradient(#000, #000) 0 calc(var(--tide-y) + 11.5px) / 100% 100% no-repeat;
+  mask: var(--wave-edge) var(--tide-x) var(--tide-y) / 96px 12px repeat-x, linear-gradient(#000, #000) 0 calc(var(--tide-y) + 11.5px) / 100% 100% no-repeat;
+  transition: --tide-y 0.95s var(--tide);
+}
+.btn-tide__sea { display: grid; place-items: center; color: #fff; background: radial-gradient(circle 80px at var(--px, 50%) var(--py, 0%), rgba(170, 236, 232, 0.5), transparent 75%), linear-gradient(180deg, #1590a0, var(--sea) 62%, #073a58); }
+.btn-tide::before { background: rgba(21, 144, 160, 0.38); transition-duration: 0.75s; }
+.btn-tide.is-solid { color: var(--navy); background: #fff; box-shadow: none; }
+@media (hover: hover) {
+  .btn-tide:hover .btn-tide__sea { --tide-y: 4px; animation: tide-flow 2.1s linear infinite; }
+  .btn-tide:hover::before { --tide-y: -3px; animation: tide-flow 3.4s linear infinite reverse; }
+}
+.btn-tide:focus-visible .btn-tide__sea, .btn-tide:active .btn-tide__sea { --tide-y: 4px; animation: tide-flow 2.1s linear infinite; }
+.btn-tide:focus-visible::before, .btn-tide:active::before { --tide-y: -3px; }
+@keyframes tide-flow { to { --tide-x: 96px; } }
+
+/* Ring button: the circle of the logo closes around an icon that passes through it */
+.ring { position: relative; display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; color: var(--ink); transform: translate3d(var(--mx, 0px), var(--my, 0px), 0); transition: transform 0.6s var(--tide), color 0.3s; -webkit-tap-highlight-color: transparent; }
+.ring__svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.ring__svg circle { fill: none; stroke: var(--line); stroke-width: 1; }
+.ring__svg .ring__gold { stroke: var(--copper); stroke-width: 2.5; stroke-dasharray: 100; stroke-dashoffset: 100; stroke-linecap: round; opacity: 0; transition: stroke-dashoffset 0.75s var(--tide), opacity 0.2s; }
+.ring__icon { position: relative; display: block; width: 22px; height: 22px; overflow: hidden; }
+.ring__icon svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.55s var(--tide); }
+.ring__icon svg + svg { transform: translate(var(--from-x, -115%), var(--from-y, 0)); }
+.ring[data-dir='left'] { --from-x: 115%; }
+.ring[data-dir='up'] { --from-x: 0; --from-y: 115%; }
+.ring[data-dir='down'] { --from-x: 0; --from-y: -115%; }
+.ring[disabled] { opacity: 0.35; pointer-events: none; }
+.ring--small { width: 46px; height: 46px; }
+.ring--small .ring__icon { width: 19px; height: 19px; }
+.ring--solid { background: #fff; color: var(--navy); --line: rgba(2, 27, 46, 0.12); }
+@media (hover: hover) {
+  .ring:hover .ring__gold { stroke-dashoffset: 0; opacity: 1; }
+  .ring:hover .ring__icon svg { transform: translate(calc(var(--from-x, -115%) * -1), calc(var(--from-y, 0px) * -1)); }
+  .ring:hover .ring__icon svg + svg { transform: none; }
+}
+.ring:focus-visible .ring__gold, .ring:active .ring__gold, .ring[aria-pressed='true'] .ring__gold { stroke-dashoffset: 0; opacity: 1; }
+.ring:active { transform: scale(0.94); transition-duration: 0.12s; }
+
+/* Wave link: the straight underline leaves to the right and a running wave takes its place */
+.wlink { position: relative; display: inline-block; padding-bottom: 0.5em; font-weight: 500; color: var(--ink); }
+.wlink::before, .wlink::after { content: ''; position: absolute; left: 0; right: 0; }
+.wlink::before { bottom: 4px; height: 1px; background: var(--accent); transform-origin: right; transition: transform 0.55s var(--tide); }
+.wlink::after { bottom: 0; height: 8px; background: var(--accent); -webkit-mask: var(--wave-line) 0 0 / 28px 8px repeat-x; mask: var(--wave-line) 0 0 / 28px 8px repeat-x; clip-path: inset(0 100% 0 0); transition: clip-path 0.65s var(--tide); }
+@media (hover: hover) {
+  .wlink:hover::before, a:hover > .wlink::before { transform: scaleX(0); }
+  .wlink:hover::after, a:hover > .wlink::after { clip-path: inset(0); animation: wave-run 1.2s linear infinite; }
+}
+.wlink:focus-visible::before { transform: scaleX(0); }
+.wlink:focus-visible::after { clip-path: inset(0); animation: wave-run 1.2s linear infinite; }
+@keyframes wave-run { to { -webkit-mask-position: 28px 0; mask-position: 28px 0; } }
+
+/* Letters that lift one after another, for navigation and footers */
+.ripple { display: inline-flex; white-space: pre; }
+.ripple__c { display: inline-block; }
+@media (hover: hover) { a:hover > .ripple .ripple__c, button:hover > .ripple .ripple__c { animation: letter-wave 0.75s calc(var(--i) * 30ms) var(--tide) both; } }
+a:focus-visible > .ripple .ripple__c, button:focus-visible > .ripple .ripple__c { animation: letter-wave 0.75s calc(var(--i) * 30ms) var(--tide) both; }
+@keyframes letter-wave { 0%, 100% { transform: none; } 38% { transform: translateY(-0.34em); } 72% { transform: translateY(0.09em); } }
+
+/* Segmented choice with a marker that slides like a float on water */
+.seg { position: relative; display: inline-flex; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); }
+.seg__float { position: absolute; top: 4px; bottom: 4px; left: 0; width: var(--w, 0); transform: translateX(var(--x, 0)); border-radius: 999px; background: var(--ink); transition: transform 0.6s var(--tide), width 0.6s var(--tide); }
+.seg__opt { position: relative; min-height: 46px; padding: 0 1.05rem; border-radius: 999px; font-size: 0.94rem; font-weight: 500; color: var(--ink); transition: color 0.35s; }
+.seg__opt::after { content: ''; position: absolute; left: 50%; bottom: 7px; width: 22px; height: 6px; margin-left: -11px; background: var(--accent); -webkit-mask: var(--wave-line) 0 0 / 22px 6px repeat-x; mask: var(--wave-line) 0 0 / 22px 6px repeat-x; opacity: 0; transform: translateY(5px); transition: opacity 0.3s, transform 0.5s var(--tide); }
+.seg__opt[aria-pressed='true'], .seg__opt[aria-selected='true'] { color: var(--ground); }
+@media (hover: hover) { .seg__opt:not([aria-pressed='true'], [aria-selected='true']):hover::after { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) { .btn, .ring { transform: none !important; } }
+
+/* Controls: a wave to slide along, a sun to switch on, a list to pick from */
+.field__label { font-size: 0.875rem; color: var(--ink-2); }
+.seg:not([data-ready]) .seg__float { transition: none; }
+
+.wrange { display: inline-flex; align-items: center; gap: 0.9rem; }
+.wrange__line { position: relative; width: clamp(130px, 12vw, 190px); height: 46px; }
+.wrange__line::before, .wrange__line::after { content: ''; position: absolute; pointer-events: none; }
+.wrange__line::before { left: 0; right: 0; top: 50%; height: 1px; background: var(--line); }
+.wrange__line::after { left: 0; top: calc(50% - 4px); width: calc(11px + (100% - 22px) * var(--at)); height: 8px; background: var(--accent); -webkit-mask: var(--wave-line) 0 0 / 28px 8px repeat-x; mask: var(--wave-line) 0 0 / 28px 8px repeat-x; transition: width 0.35s var(--tide); }
+.wrange input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; appearance: none; -webkit-appearance: none; background: none; cursor: grab; }
+.wrange input:active { cursor: grabbing; }
+.wrange input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: url('/brand/leaf-tile.webp') center / 70px; box-shadow: 0 0 0 4px #fff, 0 6px 14px rgba(128, 86, 42, 0.5); transition: transform 0.5s var(--tide); }
+.wrange input::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: url('/brand/leaf-tile.webp') center / 70px; box-shadow: 0 0 0 4px #fff, 0 6px 14px rgba(128, 86, 42, 0.5); transition: transform 0.5s var(--tide); }
+.wrange__say { min-width: 7.2em; font-weight: 500; white-space: nowrap; font-size: 0.94rem; }
+@media (hover: hover) {
+  .wrange__line:hover::after { animation: wave-run 1.2s linear infinite; }
+  .wrange input:hover::-webkit-slider-thumb { transform: scale(1.28); } .wrange input:hover::-moz-range-thumb { transform: scale(1.28); }
+}
+
+.sunswitch { display: inline-flex; align-items: center; gap: 0.8rem; min-height: 46px; font-weight: 500; font-size: 0.94rem; }
+.sunswitch__sky { position: relative; width: 54px; height: 30px; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; transition: background-color 0.6s, border-color 0.6s; }
+.sunswitch__sky::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: #fff linear-gradient(var(--line), var(--line)) 0 0 / 100% 1px no-repeat; transition: background-color 0.6s; }
+.sunswitch__sky i { position: absolute; left: 17px; top: 14px; width: 18px; height: 18px; border-radius: 50%; background: url('/brand/leaf-tile.webp') center / 60px; transition: transform 0.75s var(--tide); }
+.sunswitch[aria-checked='true'] .sunswitch__sky { background: #fdebd3; } .sunswitch[aria-checked='true'] .sunswitch__sky::after { background-color: var(--lagoon); }
+.sunswitch[aria-checked='true'] i { transform: translateY(-10px); }
+@media (hover: hover) { .sunswitch:hover i { transform: translateY(-4px); } .sunswitch[aria-checked='true']:hover i { transform: translateY(-11px) scale(1.12); } }
+
+.pick { display: inline-flex; align-items: center; gap: 0.7rem; }
+.pick__box { position: relative; display: inline-block; }
+.pick select { appearance: none; -webkit-appearance: none; min-height: 46px; padding: 0 1.7rem 0 0; border: 0; background: none; font-weight: 500; font-size: 0.94rem; cursor: pointer; color: var(--ink); }
+.pick option { color: var(--navy); background: #fff; }
+.pick__box::before { content: ''; position: absolute; right: 2px; top: 50%; width: 9px; height: 9px; margin-top: -7px; border: solid var(--accent); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); transition: transform 0.5s var(--tide); pointer-events: none; }
+.pick__box::after { content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 8px; background: var(--accent); -webkit-mask: var(--wave-line) 0 0 / 28px 8px repeat-x; mask: var(--wave-line) 0 0 / 28px 8px repeat-x; clip-path: inset(0 100% 0 0); transition: clip-path 0.65s var(--tide); pointer-events: none; }
+@media (hover: hover) { .pick__box:hover::after { clip-path: inset(0); animation: wave-run 1.2s linear infinite; } .pick__box:hover::before { transform: translateY(3px) rotate(45deg); } }
+.pick__box:focus-within::after { clip-path: inset(0); }

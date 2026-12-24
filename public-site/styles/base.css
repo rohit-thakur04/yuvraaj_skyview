@@ -1,0 +1,100 @@
+/* SeaSky design tokens. Colours come from the brand book. */
+:root {
+  --navy: #021b2e;
+  --navy-2: #0a2c45;
+  --sea: #0b4c6f;
+  --lagoon: #0f8c99;
+  --white: #fff;
+  --shell: #ececec;
+  --copper: #edb57e;
+  --gold-hi: #ffc285;
+  --gold-lo: #9a774f;
+  --bronze: #80562a; /* the brand brown, deepened until small text reads on white */
+  --gold: linear-gradient(135deg, var(--gold-hi), var(--gold-lo));
+
+  --display: var(--font-forum), 'Times New Roman', serif;
+  --text: var(--font-rupee), var(--font-montserrat), 'Segoe UI', sans-serif;
+  --marathi: var(--font-marathi), 'Nirmala UI', serif;
+
+  --pad: clamp(1.25rem, 4.4vw, 5rem);
+  --tide: cubic-bezier(0.22, 0.75, 0.15, 1);
+  --sun: cubic-bezier(0.45, 0, 0.1, 1);
+
+  /* one period of the brand wave, used as a mask wherever a rule or an edge should move like water */
+  --wave-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='8' viewBox='0 0 28 8'%3E%3Cpath d='M-7 4C-3.5 0 -3.5 0 0 4S3.5 8 7 4 10.5 0 14 4 17.5 8 21 4 24.5 0 28 4 31.5 8 35 4' transform='translate(0 0)' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");
+  --shore: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='34' viewBox='0 0 760 34' preserveAspectRatio='none'%3E%3Cpath d='M0 25.4L10 26.6L20 26.8L30 25.8L40 24.2L50 22.6L60 21.7L70 21.3L80 21.1L90 20.7L100 19.9L110 19.3L120 19.4L130 20.3L140 21.7L150 22.9L160 23.2L170 22.6L180 21.5L190 20.6L200 20.2L210 20.3L220 20.3L230 19.9L240 19.2L250 18.8L260 19.2L270 20.5L280 22.2L290 23.7L300 24.3L310 23.9L320 23.0L330 22.2L340 21.6L350 20.9L360 19.9L370 18.1L380 15.9L390 13.9L400 12.7L410 12.6L420 12.9L430 13.2L440 12.7L450 11.7L460 10.6L470 9.7L480 9.2L490 8.8L500 7.8L510 6.2L520 4.3L530 2.8L540 2.4L550 3.2L560 4.7L570 6.2L580 7.3L590 8.3L600 9.4L610 11.0L620 13.0L630 14.8L640 15.8L650 15.9L660 15.4L670 15.1L680 15.6L690 16.9L700 18.5L710 19.9L720 20.8L730 21.4L740 22.4L750 23.8L760 25.4V34H0Z'/%3E%3C/svg%3E"); /* the same idea for large pictures: an uneven waterline, and the foam in front of it */
+  --foam: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='34' viewBox='0 0 760 34' preserveAspectRatio='none'%3E%3Cpath d='M0 22.1L10 23.2L20 21.9L30 19.3L40 17.6L50 17.4L60 17.4L70 17.4L80 17.8L90 18.7L100 18.7L110 17.2L120 16.0L130 16.9L140 19.3L150 21.1L160 21.4L170 21.1L180 21.1L190 20.4L200 18.5L210 16.5L220 15.7L230 15.5L240 14.6L250 13.6L260 14.3L270 16.9L280 19.3L290 19.8L300 19.0L310 18.5L320 18.2L330 17.5L340 16.9L350 17.3L360 18.3L370 17.8L380 15.1L390 12.1L400 10.7L410 10.7L420 10.5L430 9.9L440 9.8L450 10.1L460 9.6L470 7.8L480 6.0L490 4.9L500 3.5L510 0.8L520 -2.3L530 -3.4L540 -2.1L550 -0.1L560 1.2L570 2.3L580 3.9L590 5.1L600 5.6L610 6.4L620 9.1L630 12.8L640 15.1L650 15.2L660 14.5L670 14.5L680 14.8L690 14.7L700 14.5L710 15.6L720 17.4L730 18.7L740 19.2L750 20.2L760 22.1V34H0Z'/%3E%3C/svg%3E");
+  --wave-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='12' viewBox='0 0 96 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6C16 -1 32 -1 48 6S80 13 96 6V12H0Z'/%3E%3C/svg%3E");
+}
+
+.on-light { --ink: var(--navy); --ink-2: #44586a; --line: rgba(2, 27, 46, 0.18); --accent: var(--bronze); --ground: var(--white); }
+.on-dark { --ink: #fff; --ink-2: rgba(236, 240, 243, 0.8); --line: rgba(255, 255, 255, 0.24); --accent: var(--copper); --ground: var(--navy); }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis:not(.lenis-smooth) { scroll-behavior: auto; }
+body {
+  font: 400 1rem/1.7 var(--text);
+  color: var(--ink); background: var(--ground);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img, svg, canvas, video { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; padding: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0; }
+dl, dd { margin: 0; }
+[hidden] { display: none !important; }
+
+h1, h2, h3, h4 { font: 400 1em/1 var(--display); text-wrap: balance; color: var(--ink); }
+p { text-wrap: pretty; max-width: 62ch; }
+
+.t-hero { font-family: var(--display); font-size: clamp(2.9rem, 7.1vw, 7.75rem); line-height: 0.98; letter-spacing: -0.012em; }
+.t-1 { font-family: var(--display); font-size: clamp(2.6rem, 5.9vw, 6.25rem); line-height: 1; letter-spacing: -0.01em; }
+.t-2 { font-family: var(--display); font-size: clamp(2.1rem, 4vw, 4.1rem); line-height: 1.04; letter-spacing: -0.005em; }
+.t-3 { font-family: var(--display); font-size: clamp(1.6rem, 2.3vw, 2.35rem); line-height: 1.12; }
+.t-lead { font-size: clamp(1.08rem, 1.35vw, 1.32rem); line-height: 1.62; color: var(--ink-2); }
+.t-small { font-size: 0.875rem; line-height: 1.6; color: var(--ink-2); }
+.t-mr { font-family: var(--marathi); }
+.gold-text { background: linear-gradient(100deg, var(--gold-hi), #cda06a 55%, var(--gold-lo)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.num { font-variant-numeric: tabular-nums; }
+
+.wrap { padding-inline: var(--pad); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.skip { position: fixed; left: 1rem; top: 1rem; z-index: 200; padding: 0.8rem 1.2rem; background: var(--navy); color: #fff; border-radius: 6px; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+:focus-visible { outline: 2px solid var(--accent, var(--copper)); outline-offset: 4px; border-radius: 4px; }
+::selection { background: var(--copper); color: var(--navy); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}
+
+/* photographs with moving water: plain pictures below, the canvas over them once it is ready */
+.live, .live__pic, .live img, .live canvas, .sea canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.live, .live__pic { overflow: hidden; }
+.live img { object-fit: cover; object-position: var(--wide, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--wide, 50% 50%); }
+.live canvas, .sea canvas { opacity: 0; transition: opacity 0.6s; }
+.live[data-live] canvas, .sea[data-live] canvas { opacity: 1; }
+.sea[data-live] img { opacity: 0; transition: opacity 0.1s 0.6s; }
+.sea img { object-fit: cover; object-position: 50% 0; }
+@media (max-aspect-ratio: 4/5) { .live img { object-position: var(--tall, 50% 50%); transform-origin: var(--tall, 50% 50%); } }
+
+/* a layer that comes in like the tide: the parent needs container-type: size */
+@property --rise { syntax: '<length>'; inherits: false; initial-value: 3000px; }
+.rise {
+  --rise: 101cqh; position: absolute; inset: 0;
+  -webkit-mask: var(--edge, var(--shore)) var(--run, 0px) var(--rise) / 760px 34px repeat-x, linear-gradient(#000, #000) 0 calc(var(--rise) + 33.5px) / 100% 100% no-repeat;
+  mask: var(--edge, var(--shore)) var(--run, 0px) var(--rise) / 760px 34px repeat-x, linear-gradient(#000, #000) 0 calc(var(--rise) + 33.5px) / 100% 100% no-repeat;
+  transition: --rise 1.25s var(--sun), --run 1.8s var(--tide);
+}
+.rise--foam { --edge: var(--foam); background: rgba(255, 255, 255, 0.92); }
+@property --run { syntax: '<length>'; inherits: false; initial-value: 0px; }

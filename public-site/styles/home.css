@@ -1,0 +1,170 @@
+/* letters that surface; the masks need room for tails and tops */
+.sw-mask { padding: 0.1em 0.04em 0.18em; margin: -0.1em -0.04em -0.18em; }
+
+/* hero: one day at SeaSky */
+.day { position: relative; height: 480svh; background: var(--navy); }
+.day__pin { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: clip; }
+.day__pin::after { content: ''; position: absolute; inset: 0 0 auto; height: 190px; background: linear-gradient(rgba(2, 27, 46, 0.5), transparent); opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+.day[data-tone='dark'] .day__pin::after { opacity: 1; }
+.day__shade { position: absolute; inset: 38% 0 0; background: linear-gradient(transparent, rgba(2, 27, 46, 0.3) 48%, rgba(2, 27, 46, 0.68)); pointer-events: none; }
+.day__first { position: absolute; left: var(--pad); right: var(--pad); top: clamp(104px, 16svh, 190px); pointer-events: none; }
+.day__in { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: end; align-items: end; gap: 1.7rem 3rem; padding-bottom: clamp(1.4rem, 4.4vh, 3rem); pointer-events: none; }
+.day__in :is(a, button, input) { pointer-events: auto; }
+.day__caps { display: grid; }
+.day__caps .day__cap { grid-area: 1 / 1; align-self: end; visibility: hidden; }
+.day__title { font-size: clamp(2.75rem, 5.7vw, 6.6rem); max-width: 10.4em; }
+.day__text { margin-top: 0.9rem; max-width: 42ch; color: var(--ink); }
+.day__cta { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+.day__cta .btn-tide { --line: rgba(255, 255, 255, 0.72); }
+.day__side { grid-column: 2; grid-row: 1 / 3; display: flex; align-items: flex-end; gap: clamp(1.5rem, 3vw, 3rem); }
+.sound { display: inline-flex; align-items: center; gap: 0.9rem; flex-direction: row-reverse; padding-bottom: 6px; }
+.sound .t-small { color: #fff; }
+.sound .ring { --line: rgba(255, 255, 255, 0.6); }
+.sound[data-on] .ring__icon svg { animation: surf 1.6s linear infinite; }
+@keyframes surf { to { transform: translateX(41%); } }
+.sound[data-on] .ring__icon svg + svg { animation-name: surf2; }
+@keyframes surf2 { from { transform: translateX(-82%); } to { transform: translateX(-41%); } }
+
+.sunpath { width: clamp(220px, 21vw, 310px); }
+.sunpath__time { display: flex; align-items: baseline; justify-content: flex-end; gap: 0.8rem; margin-bottom: 0.3rem; color: #fff; }
+.sunpath__time .t-small { color: #fff; }
+.sunpath__dial { position: relative; }
+.sunpath svg { width: 100%; height: auto; overflow: visible; }
+.sunpath__track, .sunpath__done { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.4; }
+.sunpath__done { stroke: var(--gold-hi); stroke-width: 2.4; }
+.sunpath__sea { fill: rgba(255, 255, 255, 0.8); }
+.sunpath__refl ellipse { fill: var(--gold-hi); }
+.sunpath__halo { fill: rgba(255, 205, 138, 0.34); opacity: calc(1 - var(--night, 0)); }
+.sunpath__moon { fill: #dbe8ff; opacity: var(--night, 0); }
+@media (max-width: 860px) {
+  .day__first { top: 92px; }
+  .day__in { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+  .day__side { grid-column: 1; grid-row: 1; justify-self: end; width: 150px; gap: 0; }
+  .day__side .sound { display: none; }
+  .day__side .sunpath { width: 150px; }
+  .day__cta { gap: 0.7rem; } .day__cta .btn { min-height: 54px; }
+}
+@media (max-width: 420px) { .day__title { font-size: 2.6rem; } .day__cta .btn { flex: 1 1 auto; } }
+@media (max-height: 640px) and (min-width: 861px) { .day__title { font-size: clamp(2.4rem, 8.6vh, 4rem); } }
+@media (prefers-reduced-motion: reduce) { .day { height: 100svh; } }
+
+/* the logo explained: ocean, sun, sky, with a real one behind the ring each time */
+.trio { position: relative; background: var(--navy); color: var(--ink); }
+.trio__stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.trio__mark { position: absolute; left: 73%; top: 50%; width: min(46vw, 104svh); transform: translate(-50%, -48%); }
+.trio .mark { position: relative; overflow: visible; }
+.trio .mark > g > g { transition: opacity 0.9s var(--tide); }
+.trio .mark:not([data-lit='all']) > g > g { opacity: 0.28; }
+.trio .mark[data-lit] .mark__sun { opacity: 1; }
+.trio .mark[data-lit='ocean'] .mark__ocean, .trio .mark[data-lit='sky'] .mark__sky { opacity: 1; }
+.trio .mark__ocean path { transform-box: fill-box; transform-origin: center; }
+.trio .mark[data-lit='ocean'] .mark__ocean path { animation: ebb 2.6s ease-in-out infinite alternate; }
+.trio .mark[data-lit='ocean'] .mark__ocean path:nth-child(2) { animation-delay: -0.9s; } .trio .mark[data-lit='ocean'] .mark__ocean path:nth-child(3) { animation-delay: -1.8s; }
+@keyframes ebb { from { transform: scaleX(0.84); } to { transform: scaleX(1.1); } }
+.trio .mark[data-lit='sky'] .mark__sky { animation: drift 3.4s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translate(-9px, 3px); } to { transform: translate(13px, -4px); } }
+.trio__port { position: absolute; left: 50%; top: 45.2%; width: 55.6%; aspect-ratio: 1; margin: -27.8% 0 0 -27.8%; border-radius: 50%; overflow: hidden; clip-path: inset(0 0 9.4% 0); container-type: size; }
+.trio__in { position: absolute; inset: 0; } .trio__in img { object-fit: cover; }
+.trio__in--ocean img { inset: 0 auto auto -6% !important; width: 112% !important; height: 112% !important; max-width: none; animation: roll 9s ease-in-out infinite alternate; }
+@keyframes roll { from { transform: translate(-4%, 0) rotate(-1.4deg); } to { transform: translate(4%, -5%) rotate(1.6deg); } }
+[data-lit='ocean'] .trio__in--ocean { --rise: -36px; --run: 120px; }
+.trio__in--sun { background: url('/brand/leaf-tile.webp') center / 62%; opacity: 0; transform: scale(1.2) rotate(-16deg); transition: opacity 0.8s, transform 1.7s var(--tide); }
+[data-lit='sun'] .trio__in--sun { opacity: 1; transform: none; }
+.trio__in--sky { opacity: 0; transition: opacity 0.9s; } .trio__in--sky img { transform: scale(1.25) translateX(8%); transition: transform 9s linear; }
+[data-lit='sky'] .trio__in--sky { opacity: 1; } [data-lit='sky'] .trio__in--sky img { transform: scale(1.25) translateX(-8%); }
+.trio__glow { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s; }
+.trio__glow--ocean { background: radial-gradient(ellipse 62% 46% at 73% 88%, rgba(21, 144, 160, 0.5), transparent); }
+.trio__glow--sun { background: radial-gradient(circle at 73% 47%, rgba(237, 181, 126, 0.3), transparent 46%); }
+.trio__glow--sky { background: radial-gradient(ellipse 60% 70% at 73% 0%, rgba(92, 146, 196, 0.42), transparent); }
+[data-lit='ocean'] .trio__glow--ocean, [data-lit='sun'] .trio__glow--sun, [data-lit='sky'] .trio__glow--sky { opacity: 1; }
+.trio__list { position: relative; margin-top: -100svh; }
+.trio__say, .trio__item { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.5rem; min-height: 100svh; max-width: min(47%, 700px); }
+.trio__item .t-hero { font-size: clamp(4.2rem, 11vw, 11.5rem); margin-left: -0.05em; }
+.trio__item .t-lead strong { font-weight: 500; color: var(--ink); }
+.trio__what { color: var(--copper); font-size: 1rem; }
+.trio__names { color: var(--ink); }
+@media (max-width: 860px) {
+  .trio__mark { left: 50%; top: 27%; width: min(74vw, 44svh); }
+  .trio__glow--ocean { background: radial-gradient(ellipse 100% 34% at 50% 42%, rgba(21, 144, 160, 0.5), transparent); } .trio__glow--sun { background: radial-gradient(circle at 50% 27%, rgba(237, 181, 126, 0.32), transparent 50%); } .trio__glow--sky { background: radial-gradient(ellipse 110% 50% at 50% 0%, rgba(92, 146, 196, 0.42), transparent); }
+  .trio__say, .trio__item { max-width: none; justify-content: flex-end; padding-bottom: 9svh; gap: 1rem; min-height: 112svh; }
+}
+
+/* nine villas afloat */
+.shore { position: relative; background: #fff; }
+.shore__pin { overflow: clip; }
+.shore__rail { display: flex; }
+.shore__thread { display: none; } .shore__thread path { fill: none; stroke: #cf9f66; stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+.shore__open, .shore__close { flex: none; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.4rem; }
+.shore__card { flex: none; aspect-ratio: 4 / 5; }
+.shore:not([data-walk='1']) .shore__rail { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 5rem 0 1rem; gap: 14px; }
+.shore:not([data-walk='1']) .shore__rail::-webkit-scrollbar { display: none; }
+.shore:not([data-walk='1']) :is(.shore__open, .shore__close) { width: 84vw; max-width: 460px; padding-inline: var(--pad); scroll-snap-align: start; }
+.shore:not([data-walk='1']) .shore__card { width: min(82vw, 520px); scroll-snap-align: center; }
+.shore[data-walk='1'] .shore__pin { position: sticky; top: 0; height: 100svh; }
+.shore[data-walk='1'] .shore__thread { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.shore[data-walk='1'] .shore__rail { position: relative; width: max-content; height: 100%; align-items: center; gap: clamp(2.5rem, 5.2vw, 6rem); padding-top: 3svh; will-change: transform; }
+.shore[data-walk='1'] .shore__card { height: 71svh; will-change: transform; }
+.shore[data-walk='1'] .shore__card[data-shape='wide'] { height: 57svh; aspect-ratio: 6 / 5; }
+.shore[data-walk='1'] .shore__card[data-shape='square'] { height: 63svh; aspect-ratio: 1; }
+.shore[data-walk='1'] .shore__open { width: min(47vw, 760px); padding: 0 0 16vh var(--pad); background: linear-gradient(90deg, #fff 78%, transparent); height: 100%; }
+.shore[data-walk='1'] .shore__close { width: min(42vw, 640px); padding: 0 var(--pad) 0 2vw; }
+
+/* the shore from the air */
+.bay { position: relative; aspect-ratio: 4 / 5; }
+.bay__marks { position: absolute; inset: 0; }
+.pin { position: absolute; width: 0; height: 0; transition: opacity 0.5s; }
+.pin[data-on] { z-index: 5; }
+.pin[data-off] { opacity: 0.25; pointer-events: none; }
+.pin__dot { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; }
+.pin__dot::before, .pin__dot::after { content: ''; position: absolute; inset: 15px; border-radius: 50%; transition: transform 0.7s var(--tide), opacity 0.5s; }
+.pin__dot::before { background: url('/brand/leaf-tile.webp') center / 60px; box-shadow: 0 0 0 3px #fff, 0 6px 16px rgba(2, 27, 46, 0.5); }
+.pin__dot::after { border: 1.5px solid #fff; opacity: 0; }
+.pin[data-on] .pin__dot::before { transform: scale(1.4); }
+.pin[data-on] .pin__dot::after { transform: scale(2.8); opacity: 1; }
+.pin__name { position: absolute; left: 50%; top: 42px; transform: translateX(-50%); padding: 0.14rem 0.7rem; border-radius: 99px; background: #fff; color: var(--navy); font-size: 0.82rem; font-weight: 500; line-height: 1.5; box-shadow: 0 4px 14px rgba(2, 27, 46, 0.22); }
+.pin__card { position: absolute; z-index: 2; bottom: 42px; left: 0; width: 232px; margin-left: -116px; background: #fff; color: var(--navy); clip-path: circle(0% at 50% 100%); opacity: 0; transition: clip-path 0.75s var(--tide), opacity 0.25s; pointer-events: none; }
+.pin[data-side='right'] .pin__card { margin-left: -40px; } .pin[data-side='left'] .pin__card { margin-left: -192px; }
+@media (hover: hover) { .pin[data-on] .pin__card { clip-path: circle(150% at 50% 100%); opacity: 1; } }
+.pin__pic { display: block; height: 152px; overflow: hidden; background: var(--shell); } .pin__pic img { width: 100%; height: 100%; object-fit: cover; }
+.pin__info { display: grid; grid-template-columns: 1fr auto; padding: 0.75rem 0.95rem 0.9rem; font-size: 0.84rem; line-height: 1.5; } .pin__info strong { grid-column: 1 / -1; font-weight: 400; font-size: 1.55rem; }
+
+.bayview { display: grid; grid-template-columns: minmax(0, 0.94fr) minmax(0, 1fr); background: var(--navy); color: var(--ink); }
+.bayview__map { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.bayview__map .bay { position: absolute; left: 50%; top: 50%; width: max(100%, 80svh); transform: translate(-50%, -50%); }
+.bayview__side { display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; padding: clamp(6rem, 15svh, 9.5rem) var(--pad) clamp(4rem, 10svh, 7rem) clamp(2rem, 5.5vw, 6rem); }
+.bayview__side > .t-lead { max-width: 40ch; } .bayview__side > .btn { margin-top: 2rem; }
+.index { width: 100%; }
+.index__zone { margin-top: 1.5rem; font: 500 1rem/1.6 var(--text); color: var(--copper); }
+.index__row { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding: 0.55rem 0 0.75rem; font-family: var(--display); font-size: clamp(2.1rem, 3.5vw, 3.5rem); line-height: 1.1; color: #fff; border-bottom: 1px solid var(--line); transition: color 0.4s, padding 0.7s var(--tide); }
+.index__row::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 8px; background: var(--copper); -webkit-mask: var(--wave-line) 0 0 / 28px 8px repeat-x; mask: var(--wave-line) 0 0 / 28px 8px repeat-x; clip-path: inset(0 100% 0 0); transition: clip-path 0.8s var(--tide); }
+.index__facts { display: flex; gap: 0 1.5rem; font: 400 0.95rem/1.5 var(--text); color: var(--ink-2); } .index__facts .num { min-width: 5.4em; text-align: right; }
+.index__row[data-on] { padding-left: 0.5em; } .index__row[data-on]::after { clip-path: inset(0); animation: wave-run 1.3s linear infinite; }
+.index__row[data-on] .ripple__c { animation: letter-wave 0.75s calc(var(--i) * 30ms) var(--tide) both; }
+@media (max-width: 860px) {
+  .bayview { grid-template-columns: minmax(0, 1fr); } .bayview__map { position: relative; height: auto; } .bayview__map .bay { position: relative; left: 0; top: 0; width: 100%; transform: none; }
+  .bayview__side { padding: 3.5rem var(--pad) 4rem; } .pin__name { font-size: 0.74rem; padding-inline: 0.55rem; top: 38px; }
+}
+@media (max-width: 480px) { .index__facts { flex-direction: column; align-items: flex-end; font-size: 0.85rem; } }
+
+/* Rajapur */
+.place { position: relative; overflow: clip; background: #fff; padding-block: clamp(5rem, 11vw, 10.5rem) clamp(6rem, 14vw, 13rem); }
+.contours { position: absolute; left: 0; bottom: 0; width: 100%; height: min(520px, 50vw); }
+.contours path { fill: none; stroke: #c9995f; stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.5; }
+.place__in { position: relative; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 3rem clamp(2rem, 7vw, 8rem); align-items: center; }
+.place__text { display: grid; justify-items: start; gap: 1.5rem; } .place__text > p { max-width: 56ch; }
+.place__map figcaption { margin-top: 0.8rem; text-align: center; margin-inline: auto; max-width: 44ch; }
+.ripples { width: 100%; height: auto; overflow: visible; }
+.ripples__c { fill: none; stroke: rgba(11, 76, 111, 0.24); stroke-width: 1; vector-effect: non-scaling-stroke; } .ripples__c[data-town] { stroke: var(--sea); stroke-width: 1.4; }
+.ripples__town circle { fill: var(--sea); } .ripples text { font: 500 12.5px var(--text); fill: #44586a; } .ripples .ripples__name { font: 400 21px var(--display); fill: var(--navy); }
+@media (max-width: 860px) { .place__in { grid-template-columns: 1fr; } .place__map { max-width: 460px; margin-inline: auto; } }
+
+/* sundown: gold leaf going down behind the brand book's own sea, which runs on into the footer */
+.sundown { position: relative; background: #fff; text-align: center; padding-top: clamp(4.5rem, 9vw, 9rem); }
+.sundown__text { display: grid; justify-items: center; gap: 1.6rem; } .sundown__text h2 { max-width: 11.5em; } .sundown__text p { max-width: 50ch; }
+.sundown__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 0.5rem; }
+.sundown__scene { position: relative; height: clamp(480px, 60vw, 960px); margin-top: clamp(1rem, 2vw, 2rem); overflow: clip; background: linear-gradient(#fff 24%, #fff6e8 46%); }
+.sundown__sun { position: absolute; left: 50%; top: 13%; width: clamp(240px, 32vw, 520px); translate: -50% 0; } .sundown__sun img { width: 100%; filter: drop-shadow(0 18px 50px rgba(222, 160, 88, 0.45)); }
+.sundown__sea { position: absolute; inset: auto 0 -1px; height: 64%; }
+.pin__name { transition: translate 0.6s var(--tide); } .pin[data-on] .pin__name { translate: 0 10px; }
+.pin[data-low] .pin__name { top: auto; bottom: 40px; } .pin[data-low][data-on] .pin__name { translate: 0 -10px; }
+@media (max-width: 860px) { .day__side { display: none; } }
