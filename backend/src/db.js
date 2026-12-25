@@ -2,6 +2,9 @@
 import { mkdir } from 'node:fs/promises';
 import { MongoClient } from 'mongodb';
 
+// The database named in the address, or 'seasky'. Atlas may list several servers in one address, which `new URL` cannot read.
+export const nameIn = (uri) => /^mongodb(?:\+srv)?:\/\/[^/]+\/([^?]+)/.exec(uri)?.[1] ?? 'seasky';
+
 export async function connect({ uri = process.env.MONGODB_URI, dir = '.data', name } = {}) {
   let local;
   if (!uri) {
@@ -11,7 +14,7 @@ export async function connect({ uri = process.env.MONGODB_URI, dir = '.data', na
     local = await MongoMemoryServer.create({ instance: { dbPath: `${dir}/mongo`, storageEngine: 'wiredTiger' } }); uri = local.getUri();
   }
   const client = await new MongoClient(uri, { serverSelectionTimeoutMS: 15000, ignoreUndefined: true }).connect();
-  const d = client.db(name ?? (new URL(uri).pathname.slice(1) || 'seasky'));
+  const d = client.db(name ?? nameIn(uri));
   const db = { villas: d.collection('villas'), enquiries: d.collection('enquiries'), users: d.collection('users'), sessions: d.collection('sessions'), flags: d.collection('flags'), ping: () => d.command({ ping: 1 }), close: async () => { await client.close(); await local?.stop({ doCleanup: false }); } };
   await Promise.all([
     db.villas.createIndex({ slug: 1 }, { unique: true }), db.users.createIndex({ email: 1 }, { unique: true }),

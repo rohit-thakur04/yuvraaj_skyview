@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { after, before, test } from 'node:test';
 import sharp from 'sharp';
 import { createApp } from '../src/app.js';
-import { connect } from '../src/db.js';
+import { connect, nameIn } from '../src/db.js';
 import { store } from '../src/pictures.js';
 import { seed } from '../src/seed.js';
 
@@ -24,6 +24,11 @@ before(async () => {
 });
 after(async () => { server.close(); server.closeAllConnections(); await db.close(); await rm(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); });
 
+test('the database name is read from every kind of MongoDB address', () => {
+  const three = 'mongodb://user:pw@a.example.net:27017,b.example.net:27017,c.example.net:27017/';
+  assert.equal(nameIn(`${three}?ssl=true&replicaSet=x&authSource=admin`), 'seasky'); assert.equal(nameIn(`${three}villas?ssl=true`), 'villas');
+  assert.equal(nameIn('mongodb+srv://user:pw@cluster.example.net/seasky'), 'seasky'); assert.equal(nameIn('mongodb+srv://user:pw@cluster.example.net/?appName=x'), 'seasky'); assert.equal(nameIn('mongodb://127.0.0.1:27017'), 'seasky');
+});
 test('visitors see nine villas and nothing of the admin', async () => {
   const v = (await call('GET', '/api/villas')).body; assert.equal(v.length, 9); assert.equal(v[0].slug, 'kinara'); assert.equal(v[0].photos[0].role, 'day'); assert.ok(!('published' in v[0]));
   for (const p of ['/api/admin/me', '/api/admin/enquiries', '/api/admin/villas']) assert.equal((await call('GET', p)).status, 401);
