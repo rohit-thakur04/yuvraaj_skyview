@@ -16,7 +16,7 @@ export default function Tide({ children }) {
   // Smooth wheel scrolling, only where there is a wheel and the visitor has not asked for less motion
   useEffect(() => {
     if (calm() || !canHover()) return;
-    const l = new Lenis({ lerp: 0.11, wheelMultiplier: 0.95, anchors: true }); lenis.current = l;
+    const l = new Lenis({ lerp: 0.09, wheelMultiplier: 1, anchors: true }); lenis.current = l;
     l.on('scroll', ScrollTrigger.update);
     const raf = (t) => l.raf(t * 1000); gsap.ticker.add(raf); gsap.ticker.lagSmoothing(0);
     return () => { gsap.ticker.remove(raf); l.destroy(); lenis.current = null; };

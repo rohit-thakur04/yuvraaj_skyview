@@ -11,7 +11,7 @@ export default function Sundown({ title = 'Come and see one evening for yourself
   const root = useRef(null), sea = useRef(null);
   useGSAP(() => {
     if (calm()) { sea.current?.glow(0.7); return; }
-    gsap.fromTo('.sundown__sun', { yPercent: -46, rotate: -16 }, { yPercent: 6, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.sundown__scene', start: 'top 92%', end: 'bottom 94%', scrub: 0.6 } });
+    gsap.fromTo('.sundown__sun', { yPercent: -46, rotate: -16 }, { yPercent: 6, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.sundown__scene', start: 'top 92%', end: 'bottom 94%', scrub: 0.3 } });
     ScrollTrigger.create({ trigger: '.sundown__scene', start: 'top 70%', end: 'bottom 90%', onUpdate: (s) => sea.current?.glow(s.progress ** 1.3 * 1.1) });
   }, { scope: root });
   return (

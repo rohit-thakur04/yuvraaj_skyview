@@ -1,6 +1,6 @@
 'use client';
 import { useRef } from 'react';
-import { gsap, useGSAP, ScrollTrigger, SplitText, calm, covered, whenOpened } from '@/lib/motion';
+import { gsap, useGSAP, ScrollTrigger, SplitText, calm, canHover, covered, whenOpened } from '@/lib/motion';
 import { T, along } from '@/lib/day';
 import { SunButton, TideButton } from '../Buttons';
 import LivePhoto from '../LivePhoto';
@@ -44,12 +44,12 @@ export default function DayHero() {
     document.fonts.ready.then(safe(() => {
       if (!on) return;
       const split = caps.map((c) => SplitText.create(c.querySelector('.day__title'), { type: 'words,chars', mask: 'words', wordsClass: 'sw', charsClass: 'sc' }));
-      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: 0.6 } });
+      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: canHover() ? true : 0.4 } });
       const leave = (i, at) => tl.to(caps[i], { yPercent: i ? -16 : -10, autoAlpha: 0, duration: 0.05 }, at);
       const enter = (i, at) => tl.set(caps[i], { autoAlpha: 1 }, at)
         .fromTo(split[i].chars, { yPercent: 118 }, { yPercent: 0, duration: 0.05, ease: 'power2.out', stagger: { amount: 0.045 } }, at)
         .fromTo(caps[i].querySelector('.day__text'), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.05 }, at + 0.03);
-      leave(0, 0.12); enter(1, 0.19); leave(1, 0.37); enter(2, 0.47); leave(2, 0.66); enter(3, 0.76); tl.set({}, {}, 1);
+      leave(0, 0.07); enter(1, 0.18); leave(1, 0.35); enter(2, 0.46); leave(2, 0.64); enter(3, 0.76); tl.set({}, {}, 1);
 
       if (!cover) return;
       stop = whenOpened(safe(() => {
@@ -64,7 +64,7 @@ export default function DayHero() {
   }, { scope: root });
 
   const cap = (m, i) => (
-    <div key={i} className={`day__cap ${i ? '' : 'day__first on-light'}`}>
+    <div key={i} className={`day__cap ${i ? '' : 'day__first'}`}>
       {i ? <h2 className="day__title t-hero">{m.title}</h2> : <h1 className="day__title t-hero">{m.title}</h1>}
       <p className="day__text t-lead">{m.text}</p>
     </div>
@@ -74,9 +74,8 @@ export default function DayHero() {
       <div className="day__pin">
         <LivePhoto ref={water} shots={SHOTS} zoom={1.068} preload alt="Someone resting at the edge of a pool, looking past a palm tree to a calm, bright sea" />
         <div className="day__shade" aria-hidden="true" />
-        {cap(first(villas), 0)}
         <div className="day__in wrap">
-          <div className="day__caps">{MOMENTS.slice(1).map((m, i) => cap(m, i + 1))}</div>
+          <div className="day__caps">{MOMENTS.map((m, i) => cap(m ?? first(villas), i))}</div>
           <div className="day__cta"><SunButton href="/villas">{`See ${allVillas(villas.length)}`}</SunButton><TideButton href="/visit">Arrange a visit</TideButton></div>
           <div className="day__side"><SeaSound /><SunPath ref={sun} time={T.day} /></div>
         </div>

@@ -37,7 +37,8 @@ export function createWater(canvas, { at = 0, sea = false, zoom: near = 1, onRea
 
   function resize() {
     const r = canvas.getBoundingClientRect(), w = canvas.clientWidth || r.width, h = canvas.clientHeight || r.height; if (!w || !h) return;
-    box = { w, h }; canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
+    box = { w, h }; const k = Math.min(scale, Math.max(0.7, Math.sqrt(1.5e6 / (w * h)))); // large screens get no more than 1.5 million pixels a frame
+    canvas.width = Math.round(w * k); canvas.height = Math.round(h * k);
   }
 
   // The same crop as CSS object-fit: cover with an object-position, plus a slow pull back and a slight shift with the pointer
@@ -87,7 +88,7 @@ export function createWater(canvas, { at = 0, sea = false, zoom: near = 1, onRea
     if (!built()) { last = t; return; }
     const gap = last ? t - last : 16; last = t; draw(Math.min(gap, 60) / 1000);
     // if the graphics chip cannot keep up, draw fewer pixels rather than fewer frames
-    if (ready && gap < 200) { seen++; if (gap > 25) slow++; if (seen >= 50) { if (slow > 22 && scale > 0.7) { scale = Math.max(0.7, scale * 0.82); resize(); } seen = slow = 0; } }
+    if (ready && gap < 200) { seen++; if (gap > 25) slow++; if (seen >= 40) { if (slow > 10 && scale > 0.7) { scale = Math.max(0.7, Math.min(scale, canvas.width / box.w) * 0.82); resize(); } seen = slow = 0; } }
   }
   const wake = () => { if (!raf && !dead && !asleep) { last = 0; raf = requestAnimationFrame(tick); } };
   const still = () => { if (dead) return; if (!built()) { setTimeout(still, 60); return; } now = goal; drift = driftGoal; settle = 0; draw(0); };

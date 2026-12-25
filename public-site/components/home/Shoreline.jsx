@@ -22,7 +22,7 @@ export default function Shoreline() {
       const size = () => { el.style.height = `${window.innerHeight + travel() * 0.72}px`; };
       const measure = () => { w = window.innerWidth; h = window.innerHeight; spots = cards.map((c) => c.offsetLeft + c.offsetWidth / 2); thread.setAttribute('viewBox', `0 0 ${w} ${h}`); };
       el.dataset.walk = '1'; size(); measure(); ScrollTrigger.addEventListener('refreshInit', size); ScrollTrigger.addEventListener('refresh', measure);
-      const t = gsap.to(r, { x: () => -travel(), ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: 0.4, invalidateOnRefresh: true } });
+      const t = gsap.to(r, { x: () => -travel(), ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
       st.current = t.scrollTrigger;
 
       // the swell: one curve across the screen, slowly moving, that every card rides on
@@ -30,7 +30,7 @@ export default function Shoreline() {
       const float = (time) => {
         if (!on) return; const x = gsap.getProperty(r, 'x');
         cards.forEach((c, i) => { const at = spots[i] + x; if (at < -w * 0.4 || at > w * 1.4) return; const y = wave(at, time), tilt = (wave(at + 60, time) - wave(at - 60, time)) / 120; c.style.transform = `translate3d(0,${y.toFixed(2)}px,0) rotate(${(tilt * 7).toFixed(3)}deg)`; });
-        let d = ''; for (let i = 0; i <= 48; i++) { const px = (i / 48) * w; d += `${i ? 'L' : 'M'}${px.toFixed(1)} ${(h * 0.53 + wave(px, time)).toFixed(1)}`; } line.setAttribute('d', d);
+        let d = ''; for (let i = 0; i <= 36; i++) { const px = (i / 36) * w; d += `${i ? 'L' : 'M'}${px.toFixed(1)} ${(h * 0.53 + wave(px, time)).toFixed(1)}`; } line.setAttribute('d', d);
       };
       gsap.ticker.add(float); const near = ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onToggle: (s) => { on = s.isActive; } });
       return () => { gsap.ticker.remove(float); near.kill(); ScrollTrigger.removeEventListener('refreshInit', size); ScrollTrigger.removeEventListener('refresh', measure); cards.forEach((c) => { c.style.transform = ''; }); el.dataset.walk = ''; el.style.height = ''; st.current = null; };

@@ -23,6 +23,15 @@ const opened = new Promise((r) => { open = r; });
 export const markOpened = () => { isOpen = true; open(); };
 export const whenOpened = (fn) => { if (isOpen) { fn(); return () => {}; } let on = true; opened.then(() => on && fn()); return () => { on = false; }; };
 
+// Runs heavy work, such as handing a photograph to the graphics chip, in the next pause of the scroll, or after `most` at the latest
+let moved = 0;
+if (typeof window !== 'undefined') {
+  // While the page moves fast, cards sliding under a resting mouse should not each play their evening: `data-moving` turns that off
+  let y = window.scrollY, id; const root = document.documentElement, slow = () => { delete root.dataset.moving; };
+  window.addEventListener('scroll', () => { moved = performance.now(); const d = Math.abs(window.scrollY - y); y = window.scrollY; if (d > 7) { if (!root.dataset.moving) root.dataset.moving = '1'; clearTimeout(id); id = setTimeout(slow, 120); } }, { passive: true });
+}
+export const whenStill = (fn, most = 1500) => { const from = performance.now(); let id; const look = () => { const now = performance.now(); if (now - moved > 160 || now - from > most) fn(); else id = setTimeout(look, 80); }; look(); return () => clearTimeout(id); };
+
 // What is hiding the page right now, if anything: the opening sequence, or the tide between two pages.
 let tide = false;
 export const setTide = (v) => { tide = v; };

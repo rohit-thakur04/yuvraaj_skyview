@@ -4,14 +4,11 @@
 /* hero: one day at SeaSky */
 .day { position: relative; height: 480svh; background: var(--navy); }
 .day__pin { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: clip; }
-.day__pin::after { content: ''; position: absolute; inset: 0 0 auto; height: 190px; background: linear-gradient(rgba(2, 27, 46, 0.5), transparent); opacity: 0; transition: opacity 0.6s; pointer-events: none; }
-.day[data-tone='dark'] .day__pin::after { opacity: 1; }
-.day__shade { position: absolute; inset: 38% 0 0; background: linear-gradient(transparent, rgba(2, 27, 46, 0.3) 48%, rgba(2, 27, 46, 0.68)); pointer-events: none; }
-.day__first { position: absolute; left: var(--pad); right: var(--pad); top: clamp(104px, 16svh, 190px); pointer-events: none; }
+.day__shade { position: absolute; inset: 24% 0 0; background: radial-gradient(ellipse 62% 78% at 12% 74%, rgba(2, 27, 46, 0.5), transparent), radial-gradient(ellipse 30% 50% at 92% 80%, rgba(2, 27, 46, 0.25), transparent), linear-gradient(transparent, rgba(2, 27, 46, 0.32) 48%, rgba(2, 27, 46, 0.7)); pointer-events: none; }
 .day__in { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: end; align-items: end; gap: 1.7rem 3rem; padding-bottom: clamp(1.4rem, 4.4vh, 3rem); pointer-events: none; }
 .day__in :is(a, button, input) { pointer-events: auto; }
 .day__caps { display: grid; }
-.day__caps .day__cap { grid-area: 1 / 1; align-self: end; visibility: hidden; }
+.day__caps .day__cap { grid-area: 1 / 1; align-self: end; visibility: hidden; } .day__caps .day__first { visibility: visible; }
 .day__title { font-size: clamp(2.75rem, 5.7vw, 6.6rem); max-width: 10.4em; }
 .day__text { margin-top: 0.9rem; max-width: 42ch; color: var(--ink); }
 .day__cta { display: flex; flex-wrap: wrap; gap: 0.9rem; }
@@ -37,7 +34,6 @@
 .sunpath__halo { fill: rgba(255, 205, 138, 0.34); opacity: calc(1 - var(--night, 0)); }
 .sunpath__moon { fill: #dbe8ff; opacity: var(--night, 0); }
 @media (max-width: 860px) {
-  .day__first { top: 92px; }
   .day__in { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
   .day__side { grid-column: 1; grid-row: 1; justify-self: end; width: 150px; gap: 0; }
   .day__side .sound { display: none; }

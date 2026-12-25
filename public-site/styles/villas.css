@@ -5,6 +5,8 @@
 .vcard__pic { position: absolute; inset: 0; overflow: hidden; } .vcard__pic img { object-fit: cover; transform: scale(1.06); transition: transform 1.6s var(--tide); }
 .vcard__pic::after { content: ''; position: absolute; inset: 42% 0 0; background: linear-gradient(transparent, rgba(2, 27, 46, 0.36) 45%, rgba(2, 27, 46, 0.78)); }
 .vcard__lead { background: linear-gradient(rgba(178, 224, 224, 0.42), rgba(70, 150, 160, 0.4)); transition-duration: 1.08s, 1.8s; }
+/* the evening is not drawn until it is needed: nine cards of hidden layers slow the scroll down */
+.vcard .rise { visibility: hidden; transition-property: --rise, --run, visibility; }
 .vcard :is(.vcard__eve, .rise--foam) { transition-duration: 1.3s, 1.9s; }
 .vcard__text { position: absolute; left: clamp(1.1rem, 5.6cqw, 2.4rem); right: clamp(1.1rem, 5.6cqw, 2.4rem); bottom: clamp(1.1rem, 5.4cqw, 2.3rem); display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 1rem; line-height: 1.45; }
 .vcard__name { position: relative; grid-column: 1; justify-self: start; font-size: clamp(2.3rem, 10.6cqw, 4.6rem); line-height: 1; color: #fff; }
@@ -17,12 +19,13 @@
 .save { background: #fff; --ink: var(--navy); --line: transparent; }
 .save .ring__icon path { fill: transparent; transition: fill 0.4s, stroke 0.4s; }
 .save[aria-pressed='true'] .ring__icon path { fill: #d58f49; stroke: #d58f49; }
+html[data-moving] .vcard { pointer-events: none; }
 @media (hover: hover) {
-  .vcard:hover .rise { --rise: -36px; --run: 150px; }
+  .vcard:hover .rise { visibility: visible; --rise: -36px; --run: 150px; }
   .vcard:hover .vcard__pic img { transform: scale(1); }
   .vcard:hover .vcard__name::after { clip-path: inset(0); animation: wave-run 1.3s linear infinite; }
 }
-.vcard:has(.vcard__link:focus-visible) .rise, .vcard[data-eve='1'] .rise { --rise: -36px; --run: 150px; }
+.vcard:has(.vcard__link:focus-visible) .rise, .vcard[data-eve='1'] .rise { visibility: visible; --rise: -36px; --run: 150px; }
 .vcard:has(.vcard__link:focus-visible) .vcard__name::after, .vcard[data-eve='1'] .vcard__name::after { clip-path: inset(0); }
 
 /* find a villa: the heading is the search in words, the logo is a filter */
@@ -84,9 +87,8 @@ body:has(.header:not([data-away='1'])) .find__bar { top: 88px; }
 
 /* one villa: the photograph and its day */
 .vhero { position: relative; height: 100svh; min-height: 560px; overflow: clip; background: var(--navy); }
-.vhero::after { content: ''; position: absolute; inset: 0 0 auto; height: 190px; background: linear-gradient(rgba(2, 27, 46, 0.5), transparent); opacity: 0; transition: opacity 0.6s; pointer-events: none; }
-.vhero[data-tone='dark']::after { opacity: 1; }
-.vhero__shade { position: absolute; inset: 36% 0 0; background: linear-gradient(transparent, rgba(2, 27, 46, 0.34) 48%, rgba(2, 27, 46, 0.72)); pointer-events: none; }
+.vhero__shade { position: absolute; inset: 26% 0 0; background: radial-gradient(ellipse 58% 74% at 12% 74%, rgba(2, 27, 46, 0.36), transparent), radial-gradient(ellipse 34% 62% at 92% 74%, rgba(2, 27, 46, 0.42), transparent), linear-gradient(transparent, rgba(2, 27, 46, 0.4) 46%, rgba(2, 27, 46, 0.76)); pointer-events: none; }
+@media (max-width: 860px) { .vhero__shade { inset: 30% 0 0; background: linear-gradient(transparent, rgba(2, 27, 46, 0.56) 40%, rgba(2, 27, 46, 0.8)); } }
 .vhero__in { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; padding-bottom: clamp(1.4rem, 4.4vh, 3rem); pointer-events: none; }
 .vhero__in :is(button, input, .vhero__dial) { pointer-events: auto; }
 .vhero__name { font-size: clamp(5rem, 14.6vw, 15.5rem); line-height: 0.84; letter-spacing: -0.02em; margin-left: -0.045em; padding-block: 0.06em 0.12em; color: #fff; }

@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { getImageProps } from 'next/image';
-import { calm, canHover } from '@/lib/motion';
+import { calm, canHover, whenStill } from '@/lib/motion';
 import { TALL, crop, photo } from '@/lib/photos';
 import { clamp } from '@/lib/day';
 
@@ -31,14 +31,15 @@ export default function LivePhoto({ ref, shots, start = 0, alt = '', preload, la
       const watch = (n) => { // reuse whichever file the browser chose for the plain picture
         if (n.dataset.seen) return; n.dataset.seen = '1'; const i = +n.dataset.i;
         const put = () => { const s = list[i], t = tall.matches; const p = (t && s.tall) || s.wide; if (n.currentSrc) w.put(i, n.currentSrc, p.wet, { w: p.w, h: p.h, far: p.far, power: p.power, focus: p.focus ? p.focus[t ? 1 : 0] : [0.5, 0.5] }).catch(() => {}); };
-        if (n.complete && n.naturalWidth) put(); n.addEventListener('load', put); stopImages.push(() => { n.removeEventListener('load', put); delete n.dataset.seen; });
+        const soon = () => { if (i === start && !lazy) put(); else stopImages.push(whenStill(put, lazy ? 8000 : 900)); };
+        if (n.complete && n.naturalWidth) soon(); n.addEventListener('load', soon); stopImages.push(() => { n.removeEventListener('load', soon); delete n.dataset.seen; });
       };
       const all = () => box.current?.querySelectorAll('img').forEach(watch); all();
       const mo = new MutationObserver(all); mo.observe(box.current, { childList: true, subtree: true }); stopImages.push(() => mo.disconnect());
       const turn = () => box.current?.querySelectorAll('img').forEach((n) => { if (n.complete) n.dispatchEvent(new Event('load')); }); tall.addEventListener('change', turn); stopImages.push(() => tall.removeEventListener('change', turn));
     });
     // The short wait lets the first picture paint before any of this work starts
-    const id = setTimeout(() => { if (!lazy) begin(); else { io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); begin(); } }, { rootMargin: '120%' }); io.observe(box.current); } }, 40);
+    const id = setTimeout(() => { if (!lazy) begin(); else { io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); stopImages.push(whenStill(begin, 8000)); } }, { rootMargin: '120%' }); io.observe(box.current); } }, 40);
 
     // Ripples follow the pointer across the water; a tap makes a larger one
     let px = 0, py = 0, when = 0; const at = (e) => { const r = canvas.current.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
@@ -46,7 +47,7 @@ export default function LivePhoto({ ref, shots, start = 0, alt = '', preload, la
     const down = (e) => water.current?.touch(...at(e), 1.3);
     if (!quiet) { if (canHover()) zone.addEventListener('pointermove', move, { passive: true }); zone.addEventListener('pointerdown', down, { passive: true }); }
     return () => { off = true; clearTimeout(id); io?.disconnect(); stopImages.forEach((f) => f()); zone.removeEventListener('pointermove', move); zone.removeEventListener('pointerdown', down); water.current?.destroy(); water.current = null; };
-  }, [list, lazy, zoom]);
+  }, [list, lazy, zoom, start]);
 
   return (
     <div ref={box} className={`live ${className}`} data-live={live || undefined}>

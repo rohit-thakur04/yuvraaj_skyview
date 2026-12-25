@@ -21,7 +21,7 @@ export default function Trio() {
     gsap.utils.toArray('.trio__item').forEach((n) => ScrollTrigger.create({ trigger: n, start: 'top 55%', end: 'bottom 55%', onToggle: (s) => { if (s.isActive) lit(n.dataset.part); } }));
     ScrollTrigger.create({ trigger: '.trio__say', start: 'top bottom', end: 'bottom 55%', onToggle: (s) => { if (s.isActive) lit('all'); } });
     if (calm()) return;
-    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: root.current, start: 'top 75%', end: 'top -10%', scrub: 0.8 } })
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: root.current, start: 'top 75%', end: 'top -10%', scrub: 0.3 } })
       .fromTo('.trio__stage .mark__draw--ring', { strokeDasharray: '0 100' }, { strokeDasharray: '100 0', duration: 1 }, 0)
       .fromTo('.trio__stage .mark__draw--wave', { strokeDasharray: '0 200' }, { strokeDasharray: '102 200', duration: 0.8 }, 0.45)
       .fromTo('.trio__stage .mark__ocean path', { scaleX: 0, transformOrigin: '50% 50%' }, { scaleX: 1, duration: 0.5, stagger: 0.12, clearProps: 'transform' }, 0.7);
